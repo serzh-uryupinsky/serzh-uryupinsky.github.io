@@ -2,54 +2,287 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Серж Урюпинский — ссылки</title>
-<meta name="description" content="Серж Урюпинский: все ссылки.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Приливы Пхукета</title>
+<meta name="claude:search" content="Графичный сайт с приливами и отливами на Пхукете: кривая уровня воды на любой день, время заката, советы по пляжам. Отдельная вкладка про пляж Shadow Beach у мыса Промтеп — когда прийти и когда уйти по отливу. Закатные иллюстрации, календарь на две недели.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0f1115; --card:#1a1d24; --text:#f2f2f2; --muted:#9aa0aa; --accent:#2aabee; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { min-height:100vh; display:flex; align-items:center; justify-content:center;
-         background:radial-gradient(circle at 30% 0%, #1f2a3a 0%, var(--bg) 60%);
-         font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-         color:var(--text); padding:32px 20px; }
-  main { width:100%; max-width:420px; text-align:center; }
-  .avatar { width:96px; height:96px; border-radius:50%; margin:0 auto 18px;
-            background:linear-gradient(135deg,#2aabee,#7b61ff); display:flex;
-            align-items:center; justify-content:center; font-size:38px; font-weight:700; }
-  h1 { font-size:24px; margin-bottom:6px; }
-  p.sub { color:var(--muted); font-size:15px; line-height:1.4; margin-bottom:28px; }
-  a.btn { display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--text);
-          background:var(--card); border:1px solid #2a2f3a; border-radius:16px;
-          padding:16px 18px; margin-bottom:14px; transition:transform .15s, border-color .15s; }
-  a.btn:hover { transform:translateY(-2px); border-color:var(--accent); }
-  .ico { width:44px; height:44px; flex:none; border-radius:12px; display:flex;
-         align-items:center; justify-content:center; }
-  .ico svg { width:24px; height:24px; fill:#fff; }
-  .x { background:#000; border:1px solid #333; }
-  .tg { background:var(--accent); }
-  .t { text-align:left; }
-  .t b { display:block; font-size:16px; }
-  .t span { font-size:13px; color:var(--muted); }
-  footer { margin-top:26px; font-size:12px; color:#5d636e; }
+/* VOICE: тёплый, курортный, но точный, как хорошая таблица приливов у причала
+   IDEA: доска приливов на пирсе Раваи на закате — цифры крупно, море живое
+   PICTURE: закатная сцена Андаманского моря, уровень воды в ней = настоящий прилив сейчас
+   COLOUR and TYPE: глубокий бирюзовый #0b4f5c, закатный коралл #ff7a59, песок #f4e3c3; Unbounded + Manrope
+   LAYOUT: сцена на всю ширину, вкладки, далее блоки по вкладке */
+:root{color-scheme:light dark;--bg:light-dark(#fbf4e8,#06232a);--card:light-dark(#fff,#0b3540);--ink:light-dark(#10272c,#f3ead9);--mute:light-dark(#4f6468,#a9c0bf);--sea:light-dark(#0b4f5c,#64c3c8);--sun:#ff7a59;--sand:light-dark(#f4e3c3,#2a4a4a);--line:light-dark(#e6d8bf,#16505a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}.t{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <div class="avatar">С</div>
-  <h1>Серж Урюпинский</h1>
-  <p class="sub">Все мои ссылки в одном месте.</p>
 
-  <a class="btn" href="https://x.com/serg_urupinskiy" target="_blank" rel="noopener">
-    <div class="ico x"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
-    <div class="t"><b>X (Twitter)</b><span>@serg_urupinskiy</span></div>
-  </a>
+<style>
+.hero{position:relative;min-height:clamp(380px,62vh,560px);color:#fff9ef;overflow:hidden;background:#2b1640}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(22px,4vw,48px) max(5vw,16px);display:flex;flex-direction:column;justify-content:space-between;min-height:inherit}
+.hero h1{font-size:clamp(34px,6vw,58px)}
+.hero p{max-width:34em;margin:.6em 0 0;font-size:17px;opacity:.92}
+.now{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;margin-top:28px}
+.big{font:700 clamp(46px,9vw,84px)/1 Unbounded,sans-serif}
+.now small{display:block;font-size:14px;opacity:.85}
+.chip{background:rgba(255,249,239,.16);backdrop-filter:blur(6px);border-radius:14px;padding:10px 14px;font-size:15px}
+.wave{animation:sway 7s ease-in-out infinite alternate}@keyframes sway{to{transform:translateX(-40px)}}
+</style>
+<header class="hero">
+ <svg id="scene" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1640"/><stop offset=".45" stop-color="#b23a58"/><stop offset=".75" stop-color="#ff8a4c"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
+   <radialGradient id="glow"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset=".35" stop-color="#ffb35c" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a59" stop-opacity="0"/></radialGradient>
+   <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e36a4e"/><stop offset=".25" stop-color="#7a3157"/><stop offset="1" stop-color="#0b2f40"/></linearGradient>
+   <linearGradient id="path" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="560" fill="url(#sky)"/>
+  <circle cx="760" cy="330" r="260" fill="url(#glow)"/>
+  <circle cx="760" cy="330" r="58" fill="#fff0b8"/>
+  <g fill="#fff4e0" opacity=".5"><ellipse cx="620" cy="235" rx="110" ry="6"/><ellipse cx="560" cy="255" rx="70" ry="4"/><ellipse cx="980" cy="120" rx="140" ry="6"/><ellipse cx="1060" cy="140" rx="70" ry="4"/></g>
+  <path d="M1200 300 L1110 250 L1040 262 L980 230 L930 240 L880 300 Z" fill="#4a1d3d" opacity=".75"/>
+  <g id="water">
+   <rect x="-60" y="330" width="1320" height="400" fill="url(#seaG)"/>
+   <rect x="690" y="332" width="140" height="240" fill="url(#path)" opacity=".7"/>
+   <g class="wave" fill="none" stroke="#ffd9a0" stroke-opacity=".5" stroke-width="2">
+    <path d="M-60 350 q30-6 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+    <path d="M-60 380 q40-7 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke-opacity=".3"/>
+   </g>
+  </g>
+  <path d="M0 560 L0 360 C70 330 120 300 180 318 C230 270 300 290 330 330 C370 350 400 400 430 440 L470 560 Z" fill="#1c0f22"/>
+  <path d="M0 560 L0 470 C120 460 260 480 420 520 L460 560 Z" fill="#2c1a2a"/>
+  <g fill="#1c0f22"><path d="M90 330 q4-60 -6-110" stroke="#1c0f22" stroke-width="7" fill="none"/><path d="M84 222 q-40 5 -70 30 q35-12 70-24 q-20-30-60-40 q40 8 62 34 q10-40 50-54 q-30 22-44 56 q45-6 75 20 q-40-10-77-18z"/></g>
+ </svg>
+ <div class="in">
+  <div><h1>Приливы Пхукета</h1><p>Когда вода уходит и когда возвращается, во сколько садится солнце и на какой пляж идти — по станции Ко Тапхао Ной.</p></div>
+  <div class="now">
+   <div><small>Уровень воды сейчас</small><span class="big t" id="nowH">—</span></div>
+   <div class="chip" id="nowTrend">—</div>
+   <div class="chip" id="nowNext">—</div>
+   <div class="chip" id="nowSun">—</div>
+  </div>
+ </div>
+</header>
 
-  <a class="btn" href="https://t.me/serzh_uryupinsky_bot" target="_blank" rel="noopener">
-    <div class="ico tg"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></div>
-    <div class="t"><b>Сладкий сон</b><span>Приватный канал 18+ · подписка через бота</span></div>
-  </a>
+<style>
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav.tabs a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600}
+nav.tabs a[aria-current=page]{background:var(--sea);color:var(--bg)}
+nav.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+section[data-v]{display:none}section[data-v].on{display:block}
+.card{background:var(--card);border-radius:20px;padding:clamp(16px,2.5vw,28px);border:1px solid var(--line)}
+h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:.4em}h3{font-size:19px;margin-bottom:.35em}
+button{font:600 16px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+</style>
+<nav class="tabs"><div class="wrap">
+ <a href="#today">Прилив по дням</a><a href="#beaches">Пляжи</a><a href="#nude">Нудистский пляж</a><a href="#calendar">Календарь на 2 недели</a>
+</div></nav>
 
-  <footer>© Серж Урюпинский</footer>
-</main>
+<style>
+.day{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.day{grid-template-columns:minmax(0,1fr)}}
+.dnav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+.dnav input{font:16px Manrope,sans-serif;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ex{list-style:none;margin:0;padding:0}.ex li{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:17px}
+.ex b{font-family:Unbounded,sans-serif;font-size:22px}
+.tag{display:inline-block;border-radius:8px;padding:1px 8px;font-size:13px;font-weight:800}
+.hi{background:#0b4f5c;color:#e7fbf9}.lo{background:#f4e3c3;color:#5b3d10}
+</style>
+<section data-v="today" class="band"><div class="wrap">
+ <h2>Вода за день</h2>
+ <div class="dnav"><button id="prev" aria-label="Предыдущий день">←</button><input type="date" id="date"><button id="next" aria-label="Следующий день">→</button><button id="tod">Сегодня</button><span class="mute" id="dlabel"></span></div>
+ <div class="day">
+  <div class="card"><div class="fig" id="figDay"><svg id="chart"></svg></div><p class="mute" style="font-size:14px;margin:.6em 0 0">Высота — метры над нулём глубин. Затемнено — ночь, оранжевая черта — закат.</p></div>
+  <div class="card"><h3>Полная и малая вода</h3><ul class="ex" id="exList"></ul><p id="dayTip" style="margin-bottom:0"></p></div>
+ </div>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.bcard{overflow:hidden;padding:0}.bcard svg{display:block;width:100%;height:150px}
+.bcard .b{padding:16px 18px 20px}.bcard p{margin:.4em 0}.kv{font-size:14px;color:var(--mute)}
+.live{font-weight:700;color:var(--sea)}
+</style>
+<section data-v="beaches" class="band"><div class="wrap">
+ <h2>Пляжи и вода</h2>
+ <p class="mute" style="max-width:62ch">Западные пляжи смотрят прямо на закат. Высота воды по всему острову почти одинаковая, сдвиг по времени — минуты.</p>
+ <div class="grid" id="beachGrid"></div>
+</div></section>
+
+<style>
+.warn{border-left:6px solid var(--sun);background:light-dark(#fff1ea,#3a1f1a)}
+.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:18px}
+.pd{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pd .d{font-weight:800}.pd .w{font:700 24px/1.2 Unbounded,sans-serif;margin:.3em 0}
+.strip{display:flex;height:18px;border-radius:6px;overflow:hidden;margin:10px 0 2px}.strip i{flex:1}.strip .g{background:#0f8a6b}.strip .m{background:#e0b23c}.strip .b{background:#d9603f}
+.bar{height:14px;border-radius:7px;background:linear-gradient(90deg,#3a8fa0,#0b4f5c);overflow:hidden;margin:8px 0 2px}.bar i{display:block;height:100%;background:#f4c98a;border-right:3px solid #fff}.bl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:6px}
+.r3{color:#0f8a6b}.r2{color:#c98a00}.r1{color:#c4472b}
+.nhero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center}
+@media(max-width:860px){.nhero{grid-template-columns:minmax(0,1fr)}}
+.nhero svg{width:100%;height:auto;border-radius:20px;display:block}
+</style>
+<section data-v="nude" class="band"><div class="wrap">
+ <div class="nhero">
+  <div>
+   <h2>Shadow Beach — неофициальный нудистский пляж</h2>
+   <p>Узкая полоска песка под скалами перед мысом Промтеп, район Раваи. Вход — через «Soi Shadow», дальше 600–800 м по крутой природной тропе. Смотрит на запад, так что закат здесь прямо в море.</p>
+   <p>Люди приходят в основном после обеда и до вечера. Купаться лучше в полную воду: на отливе вода уходит, у берега остаются кораллы и камни, и плавать неудобно.</p>
+  </div>
+  <svg viewBox="0 0 600 380" aria-label="Пляж под скалами на закате">
+   <defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1d4a"/><stop offset=".6" stop-color="#ff7a59"/><stop offset="1" stop-color="#ffd27a"/></linearGradient></defs>
+   <rect width="600" height="380" fill="url(#s2)"/><circle cx="210" cy="215" r="34" fill="#fff0b8"/>
+   <rect y="225" width="600" height="155" fill="#7a3157"/><rect x="180" y="228" width="60" height="150" fill="#ffd9a0" opacity=".35"/>
+   <path d="M600 380 L600 40 C560 60 540 120 520 150 C500 190 470 200 455 240 C440 280 420 300 390 330 L360 380Z" fill="#26132a"/>
+   <path id="nsand" d="M300 380 C340 330 390 300 440 285 L470 300 C430 320 400 350 380 380Z" fill="#f4c98a"/>
+   <rect id="nwater" x="0" y="300" width="600" height="80" fill="#7a3157" opacity=".85"/>
+   <g fill="#26132a"><circle cx="470" cy="318" r="10"/><circle cx="420" cy="350" r="14"/></g>
+  </svg>
+ </div>
+ <div class="card warn" style="margin-top:22px">
+  <h3>Важно: в Таиланде нет официальных нудистских пляжей</h3>
+  <p style="margin:.3em 0 0">В марте 2026 года после вирусных фото туристическая полиция и муниципалитет Раваи проверили этот пляж, усилили патрули и ставят предупреждающие таблички. Обнажение в общественном месте — нарушение статьи 388 УК Таиланда, штраф до 5000 бат. Пляж общественный, его не охраняют и не обслуживают.</p>
+ </div>
+ <h2 style="margin-top:34px">Когда прийти и когда уйти</h2>
+ <p class="mute" style="max-width:66ch">Купаться здесь лучше, когда воды много: на малой воде у берега открываются кораллы и камни, плавать невозможно. Зелёное время — много воды, можно купаться. Цветная полоса — день с 7 утра до заката: <b style="color:#0f8a6b">зелёный</b> — купаться, <b style="color:#c98a00">жёлтый</b> — вода уходит или приходит, <b style="color:#c4472b">красный</b> — кораллы. Уходить лучше не позже 20 минут после заката: тропа крутая и без света.</p>
+ <div class="plan" id="plan"></div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}td.n{text-align:right}
+.best{background:light-dark(#ffe9df,#3a2320)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+footer{font-size:14px}
+</style>
+<section data-v="calendar" class="band"><div class="wrap">
+ <h2>Две недели вперёд</h2>
+ <p class="mute">Подсвечены дни, когда отлив совпадает с закатом — самый красивый вечер на широком мокром песке.</p>
+ <div class="card"><table class="stack"><thead><tr><th>День</th><th>Малая вода</th><th>Полная вода</th><th>Закат</th><th>Вечер</th></tr></thead><tbody id="cal"></tbody></table></div>
+</div></section>
+
+<footer class="band mute"><div class="wrap">Прогноз рассчитан по гармоническим постоянным, подобранным к официальным таблицам Гидрографического департамента ВМС Таиланда для станции Ко Тапхао Ной (Пхукет). Точность — около ±10 минут и ±0,2 м; ветер и шторм сдвигают уровень. Время — местное (UTC+7).</div></footer>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const C=[1.8906,-0.1152,0.7732,-0.3073,0.2973,-0.0152,0.135,0.0998,0.0923,0.0506,0.0075,0.0037,-0.007,0.0023,0.004,0.003,-0.0004,-0.0001,0.0018];
+const R=Math.PI/180,J2K=Date.UTC(2000,0,1,12),H=36e5,TZ=7*H,LAT=7.83,LON=98.31;
+function level(ms){const t=(ms-J2K)/H,T=t/24/36525,s=218.3165+481267.8813*T,h=280.4661+36000.7698*T,p=83.3532+4069.0137*T,N=(125.0445-1934.1363*T)*R;
+ const ut=((t+12)%24+24)%24,T0=180+15*ut,cN=Math.cos(N),c2=Math.cos(2*N),sN=Math.sin(N),s2=Math.sin(2*N);
+ const fM=1.0004-.0373*cN+.0002*c2,uM=-2.14*sN,fO=1.0089+.1871*cN-.0147*c2,uO=10.8*sN-1.34*s2,fK=1.006+.115*cN-.0088*c2,uK=-8.86*sN+.68*s2,fK2=1.0241+.2863*cN+.0083*c2,uK2=-17.74*sN+.68*s2;
+ const L=[[2*T0+2*h-2*s,fM,uM],[2*T0,1,0],[2*T0+2*h-3*s+p,fM,uM],[T0+h+90,fK,uK],[T0+h-2*s-90,fO,uO],[T0+h-3*s+p-90,fO,uO],[4*T0+4*h-4*s,fM*fM,2*uM],[4*T0+2*h-2*s,fM,uM],[4*T0+4*h-5*s+p,fM*fM,2*uM]];
+ let y=C[0];L.forEach(([V,f,u],i)=>{const a=(V+u)*R;let cc=f*Math.cos(a),ss=f*Math.sin(a);
+  if(i==1){const k=(2*T0+2*h+uK2)*R;cc+=.27*fK2*Math.cos(k);ss+=.27*fK2*Math.sin(k)}
+  if(i==3){const k=(T0-h-90)*R;cc+=.331*Math.cos(k);ss+=.331*Math.sin(k)}
+  y+=C[1+2*i]*cc+C[2+2*i]*ss});return y}
+// day start (local midnight) as UTC ms
+const dayStart=(y,m,d)=>Date.UTC(y,m,d)-TZ;
+const loc=ms=>new Date(ms+TZ);
+const hm=ms=>{const d=loc(ms);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')};
+const m2=v=>v.toFixed(1).replace('.',',')+' м';
+const WD=['вс','пн','вт','ср','чт','пт','сб'],MO=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const dname=ms=>{const d=loc(ms);return WD[d.getUTCDay()]+', '+d.getUTCDate()+' '+MO[d.getUTCMonth()]};
+function extremes(a,b){const out=[];const st=6e4*5;let p=level(a-st),c=level(a);
+ for(let t=a;t<b;t+=st){const n=level(t+st);if(c>p&&c>=n)out.push({t,h:c,k:'H'});if(c<p&&c<=n)out.push({t,h:c,k:'L'});p=c;c=n}return out}
+function sun(ms){const d=loc(ms);const doy=Math.floor((Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(d.getUTCFullYear(),0,0))/864e5);
+ const g=2*Math.PI/365*(doy-1),eq=229.18*(7.5e-5+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),
+ dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g),
+ ha=Math.acos(Math.cos(90.833*R)/(Math.cos(LAT*R)*Math.cos(dec))-Math.tan(LAT*R)*Math.tan(dec))/R;
+ const noon=720-4*LON-eq,base=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate());return{rise:base+(noon-4*ha)*6e4,set:base+(noon+4*ha)*6e4}}
+const todayLocal=()=>{const d=loc(Date.now());return dayStart(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())};
+let cur=todayLocal();
+
+// hero
+function hero(){const n=Date.now(),h=level(n),up=level(n+6e5)>h;const ex=extremes(n,n+15*H);const nx=ex[0];const s=sun(todayLocal());
+ document.getElementById('nowH').textContent=m2(h);
+ document.getElementById('nowTrend').textContent=up?'↑ Вода прибывает':'↓ Вода уходит';
+ document.getElementById('nowNext').textContent=nx?(nx.k=='H'?'Полная вода ':'Малая вода ')+hm(nx.t)+' · '+m2(nx.h):'';
+ document.getElementById('nowSun').textContent='Закат '+hm(s.set);
+ document.getElementById('water').setAttribute('transform','translate(0,'+((1.9-h)*38).toFixed(1)+')')}
+
+// day view
+const svg=document.getElementById('chart'),fig=document.getElementById('figDay');
+function drawDay(){if(fig.clientWidth<100)return;const W=fig.clientWidth,Hh=fig.clientHeight,pl=W<520?30:40,pr=10,pt=14,pb=30,w=W-pl-pr,h=Hh-pt-pb;
+ const a=cur,b=cur+24*H,s=sun(cur),x=t=>pl+(t-a)/(b-a)*w,y=v=>pt+h-(v+.2)/3.8*h;
+ let pts=[];for(let t=a;t<=b;t+=10*6e4)pts.push(x(t).toFixed(1)+','+y(level(t)).toFixed(1));
+ let o=`<rect x="${pl}" y="${pt}" width="${x(s.rise)-pl}" height="${h}" fill="currentColor" opacity=".07"/><rect x="${x(s.set)}" y="${pt}" width="${pl+w-x(s.set)}" height="${h}" fill="currentColor" opacity=".07"/>`;
+ for(let v=0;v<=3.5;v+=1)o+=`<line x1="${pl}" x2="${pl+w}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${v}</text>`;
+ const step=W<520?6:3;for(let k=0;k<=24;k+=step)o+=`<text x="${x(a+k*H)}" y="${Hh-8}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">${String(k%24).padStart(2,'0')}:00</text>`;
+ o+=`<polygon points="${pl},${pt+h} ${pts.join(' ')} ${pl+w},${pt+h}" fill="#0b4f5c" opacity=".18"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(--sea)" stroke-width="3"/>`;
+ o+=`<line x1="${x(s.set)}" x2="${x(s.set)}" y1="${pt}" y2="${pt+h}" stroke="#ff7a59" stroke-width="3"/>`;
+ extremes(a,b).forEach(e=>{const X=x(e.t),Y=y(e.h);o+=`<circle cx="${X}" cy="${Y}" r="5" fill="${e.k=='H'?'var(--sea)':'#ff7a59'}"/><text x="${Math.min(Math.max(X,pl+20),pl+w-20)}" y="${e.k=='H'?Y-12:Y+22}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${hm(e.t)}</text>`});
+ const n=Date.now();if(n>a&&n<b)o+=`<circle cx="${x(n)}" cy="${y(level(n))}" r="8" fill="none" stroke="#ff7a59" stroke-width="3"/>`;
+ svg.style.color='var(--ink)';svg.innerHTML=o}
+const ro=new ResizeObserver(drawDay);ro.observe(fig);
+function renderDay(){const ex=extremes(cur,cur+24*H),s=sun(cur),d=loc(cur);
+ document.getElementById('date').value=d.toISOString().slice(0,10);document.getElementById('dlabel').textContent=dname(cur);
+ document.getElementById('exList').innerHTML=ex.map(e=>`<li><span><span class="tag ${e.k=='H'?'hi':'lo'}">${e.k=='H'?'полная':'малая'}</span></span><b class="t">${hm(e.t)}</b><span class="t">${m2(e.h)}</span></li>`).join('')+`<li><span>Рассвет / закат</span><b class="t">${hm(s.rise)} · ${hm(s.set)}</b></li>`;
+ const ev=ex.filter(e=>e.k=='L'&&Math.abs(e.t-s.set)<2.5*H)[0];
+ document.getElementById('dayTip').textContent=ev?'Вечером отлив рядом с закатом ('+hm(ev.t)+') — широкий мокрый песок и отражение солнца. Лучший вечер для фото на Найхарне, Кате и Карону.':'Вечером вода высокая — хороший момент поплавать перед закатом, пляжи станут уже.';
+ drawDay()}
+document.getElementById('prev').onclick=()=>{cur-=24*H;renderDay()};document.getElementById('next').onclick=()=>{cur+=24*H;renderDay()};
+document.getElementById('tod').onclick=()=>{cur=todayLocal();renderDay()};
+document.getElementById('date').onchange=e=>{const [Y,M,D]=e.target.value.split('-').map(Number);if(Y){cur=dayStart(Y,M-1,D);renderDay()}};
+
+// beaches
+const B=[
+ ['Найхарн','юг, запад','Чистая вода, сосны, закат в море. Купаться можно в любую воду; на отливе пляж шире, но у берега мелко.',['#1f6f78','#ffb35c'],'any'],
+ ['Яную (Ya Nui)','юг, запад','Маленькая бухта для снорклинга. Идите в полную или среднюю воду — на отливе открываются камни и кораллы, плыть неудобно.',['#127a73','#ff8a4c'],'high'],
+ ['Раваи','юго-восток','Пирс и лонгтейлы на острова. На отливе море отступает далеко, остаются ил и камни — купаться не стоит, зато можно гулять по дну. Закат не над морем.',['#3a5a6a','#f0a35e'],'low'],
+ ['Ката и Ката Ной','запад','Песок, волны для серфа в сезон дождей, золотой закат. Вечерний отлив — широкая зеркальная полоса для фото.',['#0b4f5c','#ff7a59'],'any'],
+ ['Карон','запад','Длинный пляж 3 км с поющим песком. На отливе — идеальная прогулка вдоль кромки на закате.',['#215e7a','#ffa45c'],'low'],
+ ['Фридом Бич','запад, у Патонга','Дикая бухта, доступ на лодке из Патонга или по крутой тропе. Лодке проще подойти в полную воду.',['#0f5c55','#ff9a5a'],'high'],
+ ['Мыс Промтеп','южная точка','Главная смотровая на закат, прилив не важен. Приходите за 40 минут — место у перил занимают рано.',['#4a1d3d','#ff7a59'],'view']
+];
+function bsvg(c,i){return `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice"><rect width="300" height="150" fill="${c[1]}"/><circle cx="${90+i*25%140}" cy="88" r="20" fill="#fff0b8"/><rect y="92" width="300" height="60" fill="${c[0]}"/><path d="M0 150 L0 ${100+i%3*8} C80 ${96+i%2*10} 160 130 300 ${120-i%3*6} L300 150Z" fill="#f4d9a8"/>${i%2?'<path d="M300 150 L300 40 C270 60 250 90 230 150Z" fill="#26132a"/>':'<path d="M40 112 q-2-40 6-70" stroke="#26132a" stroke-width="4" fill="none"/><path d="M46 44 q-26 4-40 18 q22-8 40-14 q-10-18-34-24 q24 6 36 20 q8-22 30-30 q-18 12-26 32 q26-2 42 12 q-24-6-44-10z" fill="#26132a"/>'}</svg>`}
+function beaches(){const n=Date.now(),h=level(n),rise=level(n+6e5)>h;
+ const st=h<1.3?'отлив':h>2.5?'полная вода':rise?'вода прибывает':'вода уходит';
+ document.getElementById('beachGrid').innerHTML=B.map((b,i)=>{let ok='';
+  if(b[4]=='high')ok=h>1.8?'Сейчас хорошее время':'Сейчас мелковато';if(b[4]=='low')ok=h<1.4?'Сейчас отлив — пора гулять':'Отлив ещё не наступил';if(b[4]=='any')ok='Подходит при любой воде';if(b[4]=='view')ok='Закат сегодня в '+hm(sun(todayLocal()).set);
+  return `<article class="card bcard">${bsvg(b[3],i)}<div class="b"><h3>${b[0]}</h3><div class="kv">${b[1]}</div><p>${b[2]}</p><div class="live">${ok}</div><div class="kv">Сейчас: ${m2(h)}, ${st}</div></div></article>`}).join('')}
+
+// nude plan: хорошо купаться, когда воды много (на малой воде — кораллы)
+function windows(a,b,test){const out=[];let st=null;for(let t=a;t<=b;t+=5*6e4){const ok=test(level(t));if(ok&&st===null)st=t;if((!ok||t+5*6e4>b)&&st!==null){if(t-st>=45*6e4)out.push([st,t]);st=null}}return out}
+function plan(){const t0=todayLocal();let o='';
+ for(let k=0;k<14;k++){const a=t0+k*24*H,s=sun(a),from=a+7*H,to=s.set+20*6e4;
+  const good=windows(from,to,v=>v>=2.0),bad=windows(from,to,v=>v<1.4);
+  let strip='';for(let t=from;t<to;t+=15*6e4){const v=level(t);strip+=`<i class="${v>=2?'g':v>=1.4?'m':'b'}"></i>`}
+  const g=good.map(w=>hm(w[0])+' – '+hm(w[1])).join(', ');
+  o+=`<div class="pd"><div class="d">${k==0?'Сегодня, ':''}${dname(a)}</div>`+
+   (g?`<div class="kv">Купаться — много воды:</div><div class="w t r3">${g}</div>`:`<div class="w r1">Днём воды мало</div>`)+
+   `<div class="strip">${strip}</div><div class="bl"><span>07:00</span><span>закат ${hm(s.set)}</span></div>`+
+   (bad.length?`<div class="kv">Не купаться, кораллы: ${bad.map(w=>hm(w[0])+'–'+hm(w[1])).join(', ')}</div>`:'')+`</div>`}
+ document.getElementById('plan').innerHTML=o;
+ const hn=level(Date.now());document.getElementById('nwater').setAttribute('y',(300-(2-hn)*25).toFixed(0))}
+
+// calendar
+function cal(){const t0=todayLocal();let o='';
+ for(let k=0;k<14;k++){const a=t0+k*24*H,ex=extremes(a,a+24*H),s=sun(a),L=ex.filter(e=>e.k=='L'),Hh=ex.filter(e=>e.k=='H');
+  const good=L.some(e=>Math.abs(e.t-s.set)<2*H);
+  o+=`<tr class="${good?'best':''}"><td><b>${dname(a)}</b></td><td class="t">${L.map(e=>hm(e.t)+' · '+m2(e.h)).join('<br>')}</td><td class="t">${Hh.map(e=>hm(e.t)+' · '+m2(e.h)).join('<br>')}</td><td class="t">${hm(s.set)}</td><td>${good?'На закате мало воды — широкий пляж':'На закате много воды — пляж узкий'}</td></tr>`}
+ document.getElementById('cal').innerHTML=o}
+
+// router
+const views=['today','beaches','nude','calendar'];
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'today';
+ document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v==v));
+ document.querySelectorAll('nav.tabs a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v=='today')drawDay()}
+window.addEventListener('hashchange',route);
+hero();renderDay();beaches();plan();cal();route();
+setInterval(()=>{hero();beaches()},6e4);
+}
+</script>
 </body>
 </html>
